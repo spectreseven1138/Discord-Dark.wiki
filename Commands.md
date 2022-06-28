@@ -29,7 +29,7 @@ Syntax: `/dd findlocation <query>`
 
 Example: `/dd findlocation base`
 
-Searches the location channel for locations previously stored using `marklocation`, and outputs the first one with a name containing \<query>. The query is not case sensitive.
+Searches the location channel for locations previously stored using `marklocation`, and outputs the first one with a name containing \<query>. Case-insensitive.
 
 Available configuration:
 - Channel ID in which to find locations
