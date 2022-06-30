@@ -1,35 +1,32 @@
 Commands are client-side and are invoked using the main command /dd
 
-## Screenshot
-Syntax: `/dd screenshot <name (optional)>`
+## Send
+Syntax: `/dd send <method> <name (optional depending on config)>`
 
-Example: `/dd screenshot First diamonds`
+Example: `/dd send screenshot First diamonds`
 
-Takes a screenshot and uploads it to the configured channel. Screenshots are taken directly from the framebuffer, and therefore don't store a file to the disk.
+Sends an embed to a Discord channel using one of the configured send methods. Two send methods are configured by default: `location` and `screenshot`.
 
-Available configuration:
-- Channel ID in which to send screenshots
-- Hide HUD in screenshot
-- Hide Hand in screenshot
+Available Method configuration:
+- Command identifier (keyword used to trigger the method)
+- Guild ID | ID of the Discord guild to use, overrides the default guild ID if set
+- Channel ID | ID of the Discord channel to use, overrides the default channel ID if set
+- Embed colour | Colour of the embed
+- Use dimension colour | The embed will be coloured based on the current dimension instead of `Embed colour` (Overworld = green, Nether = red, End = purple)
+- Play sound | Play a sound when triggered
+- Require name | Require the `<name>` parameter to be inputted with the command
+- Notify other players | Notify other players in chat when triggered (they do not need to have the mod installed)
+- Inline fields | Use inline fields for the embed
+- Display name | Show the name inputted with the command as the embed's title
+- Display player | Show the name and icon of the player as the embed's author
+- Display screenshot | Take a screenshot and display it as the embed's image (takes an image directly from the framebuffer, so no file is stored)
+- Hide HUD | Hide the HUD in screenshots
+- Hide hand | Hide the player hand in screenshots
+- Field info / Footer info | A list of values to be displayed in the embed fields / footer respectively (available values: `name`, `player`, `coords`, `biome`, `dimension`)
 
-## Marklocation
-Syntax: `/dd marklocation <name>`
+## Find
+Syntax: `/dd find <method> <query>`
 
-Example: `/dd marklocation Nether fortress`
+Example: `/dd find location Nether fortress`
 
-Marks the player's current location in the configured channel along with the dimension, biome, and a screenshot.
-
-Available configuration:
-- Channel ID in which to send locations
-- Hide HUD in screenshot
-- Hide Hand in screenshot
-
-## Findlocation
-Syntax: `/dd findlocation <query>`
-
-Example: `/dd findlocation base`
-
-Searches the location channel for locations previously stored using `marklocation`, and outputs the first one with a name containing \<query>. Case-insensitive.
-
-Available configuration:
-- Channel ID in which to find locations
+Searches sent embeds within the channel of `<method>` (see above), and outputs information on the first one found with a name containing `<query>`. The query is not case-sensitive. Embeds not sent by `<method>` may be found if they are within the same channel.
